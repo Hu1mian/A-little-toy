@@ -11,6 +11,13 @@ import { storage } from './storage/storage.js';
 
 let pool = []; // 全局真实 UP主 卡池（内存）
 
+/** 清理旧版（v1）遗留的假数据键，彻底移除虚构角色信息 */
+function cleanupLegacy() {
+  storage.remove('bili_gacha_initialized_v1'); // 旧版初始化标记
+  storage.remove(STORAGE_KEYS.BOXES);          // 旧版分区卡盒（含虚构占位卡）
+  storage.remove(STORAGE_KEYS.POOL);           // 旧版种子池
+}
+
 /* ============================================================
    图鉴
    ============================================================ */
@@ -32,6 +39,7 @@ function addToCodex(cards) {
 
 export function initGame({ cards = [], force = false } = {}) {
   pool = Array.isArray(cards) ? cards : [];
+  cleanupLegacy();
   if (!force && storage.has(STORAGE_KEYS.INIT_FLAG)) {
     return { fresh: false, total: pool.length };
   }
