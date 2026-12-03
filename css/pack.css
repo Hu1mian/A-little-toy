@@ -1,0 +1,141 @@
+/* ============================================================
+   卡包拆包动画 + UR/SP/AKIE 慢动作特写
+   ============================================================ */
+
+/* ---------- 卡包层 ---------- */
+.pack-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(4, 8, 16, .72);
+  backdrop-filter: blur(5px);
+  cursor: pointer;
+}
+.pack-overlay.hidden { display: none; }
+
+.pack {
+  position: relative;
+  width: 200px;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 16px;
+  border: 2px solid rgba(255, 255, 255, .28);
+  background:
+    radial-gradient(circle at 18% 12%, rgba(255, 255, 255, .42), transparent 42%),
+    linear-gradient(160deg, var(--pack-color), var(--pack-color-dark));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55), 0 0 44px var(--pack-glow, rgba(255, 255, 255, .2));
+  overflow: hidden;
+  animation: pack-idle 2.2s ease-in-out infinite;
+}
+
+/* 顶部锯齿封口（模拟卡包塑封撕口） */
+.pack::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 14px;
+  background: linear-gradient(135deg, transparent 6px, rgba(255, 255, 255, .5) 0) 0 0 / 12px 14px repeat-x;
+}
+
+.pack-icon { font-size: 66px; line-height: 1; }
+.pack-title { font-size: 16px; font-weight: 700; color: #fff; text-shadow: 0 1px 4px rgba(0, 0, 0, .4); }
+.pack-count {
+  position: absolute;
+  top: 22px;
+  right: 16px;
+  font-size: 22px;
+  font-weight: 900;
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .5);
+}
+.pack-hint {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: rgba(255, 255, 255, .88);
+  animation: hint-blink 1.2s ease-in-out infinite;
+}
+
+/* 撕开瞬间 */
+.pack--tearing {
+  animation: pack-tear .62s ease-in forwards;
+  cursor: default;
+}
+
+@keyframes pack-idle {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50%      { transform: translateY(-8px) rotate(1deg); }
+}
+@keyframes pack-tear {
+  0%   { transform: rotate(0) scale(1); filter: brightness(1); }
+  25%  { transform: rotate(-8deg) scale(1.06); }
+  55%  { transform: rotate(6deg) scale(1.12); filter: brightness(1.7) saturate(1.5); }
+  100% { transform: rotate(0) scale(.55); opacity: 0; filter: brightness(2); }
+}
+@keyframes hint-blink {
+  0%, 100% { opacity: .55; }
+  50%      { opacity: 1; }
+}
+
+/* ---------- UR/SP/AKIE 慢动作特写层 ---------- */
+.reveal-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 160;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, .82);
+  backdrop-filter: blur(8px);
+  animation: modal-fade .3s ease;
+  cursor: pointer;
+}
+.reveal-modal.hidden { display: none; }
+
+.reveal-stage { position: relative; }
+.reveal-card {
+  transform-style: preserve-3d;
+  animation: slow-zoom 2.6s cubic-bezier(.25, .6, .25, 1) forwards;
+}
+.reveal-card .card { width: 200px; }
+.reveal-card .card:hover { transform: none; } /* 特写时不触发悬浮位移 */
+
+.reveal-glow {
+  position: absolute;
+  inset: -70px;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow-color, rgba(230, 69, 255, .5)), transparent 65%);
+  animation: glow-pulse 1.3s ease-in-out infinite;
+}
+
+@keyframes slow-zoom {
+  0%   { transform: perspective(900px) rotateY(-20deg) scale(2.4); opacity: 0; }
+  30%  { opacity: 1; }
+  70%  { transform: perspective(900px) rotateY(7deg) scale(1.55); }
+  100% { transform: perspective(900px) rotateY(0deg) scale(1.5); opacity: 1; }
+}
+@keyframes glow-pulse {
+  0%, 100% { opacity: .5; transform: scale(.9); }
+  50%      { opacity: 1; transform: scale(1.1); }
+}
+
+/* 移动端卡包缩小 */
+@media (max-width: 640px) {
+  .pack { width: 168px; height: 240px; }
+  .pack-icon { font-size: 54px; }
+  .reveal-card .card { width: 168px; }
+}

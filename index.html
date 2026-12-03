@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="./css/codex.css" />
   <link rel="stylesheet" href="./css/fx.css" />
   <link rel="stylesheet" href="./css/loading.css" />
+  <link rel="stylesheet" href="./css/pack.css" />
 </head>
 <body>
   <header class="topbar">
@@ -110,6 +111,24 @@
       <h2 id="error-title">加载失败</h2>
       <div id="error-body"></div>
       <button id="btn-error-ok" class="primary">知道了</button>
+    </div>
+  </div>
+
+  <!-- 卡包拆包层（点击撕开） -->
+  <div id="pack-overlay" class="pack-overlay hidden">
+    <div id="pack" class="pack">
+      <span class="pack-count" id="pack-count"></span>
+      <span class="pack-icon" id="pack-icon">🎴</span>
+      <span class="pack-title">B站UP主 卡包</span>
+      <span class="pack-hint">点击撕开</span>
+    </div>
+  </div>
+
+  <!-- 稀有卡慢动作特写层（点击提前关闭） -->
+  <div id="reveal-modal" class="reveal-modal hidden">
+    <div class="reveal-stage">
+      <div class="reveal-glow" id="reveal-glow"></div>
+      <div class="reveal-card" id="reveal-card"></div>
     </div>
   </div>
 

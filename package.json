@@ -5,13 +5,10 @@
   "type": "module",
   "description": "B站UP主集换式抽卡网页游戏 —— 静态部署版（GitHub Pages）+ 本地 JSON 数据库",
   "scripts": {
-    "dev": "python -m http.server 8080",
-    "serve": "python -m http.server 8080",
+    "dev": "node scripts/serve.mjs",
+    "serve": "node scripts/serve.mjs",
     "test": "node tests/core.test.mjs && node tests/phase3.test.mjs && node tests/phase4.test.mjs && node tests/data.test.mjs",
     "gen-sample": "node scripts/gen-sample-data.mjs",
     "fetch-data": "node fetch_data.js"
-  },
-  "devDependencies": {
-    "axios": "^1.7.9"
   }
 }

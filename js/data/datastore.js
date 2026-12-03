@@ -99,9 +99,14 @@ export async function loadDatabase({ onProgress } = {}) {
     if (Array.isArray(rawSp)) {
       for (const item of rawSp) {
         const card = hydrateCard(item, item.category);
-        if (card.rarity === 'AKIE') continue;
+        if (card.rarity === 'AKIE') continue; // AKIE 仅作为抽卡彩蛋，不进入卡盒
         const id = nameToId.get(card.category);
-        if (id && poolsById[id]) poolsById[id].push(card);
+        if (id && poolsById[id]) {
+          // 去重：SP 卡可能已随分区卡池分发，避免重复
+          if (!poolsById[id].some((c) => String(c.uid) === String(card.uid))) {
+            poolsById[id].push(card);
+          }
+        }
       }
     }
   } catch {
