@@ -1,0 +1,318 @@
+/* ============================================================
+   B站UP主集换式抽卡 · 第二阶段样式
+   现代 CSS：变量 / Flex / Grid / 动画 / 3D
+   ============================================================ */
+
+/* ---------- 主题变量 ---------- */
+:root {
+  --bg: #0e1420;
+  --panel: #1a2234;
+  --panel-2: #222c42;
+  --border: #2c3a58;
+  --text: #e8edf6;
+  --muted: #8b98b0;
+  --accent: #ff6b81;
+
+  /* 稀有度色 */
+  --c-n:   #8a8f98;
+  --c-r:   #3fbf6b;
+  --c-sr:  #2f7bff;
+  --c-ssr: #f5a623;
+  --c-ur:  #ff3b30;
+  --c-sp:  #e645ff;
+  --c-akie:#fbbf24;
+
+  --radius: 14px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 15% -10%, rgba(47, 123, 255, .14), transparent 60%),
+    radial-gradient(1000px 500px at 90% 0%, rgba(230, 69, 255, .10), transparent 55%),
+    var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ---------- 顶栏 ---------- */
+.topbar {
+  position: sticky; top: 0; z-index: 20;
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 20px;
+  background: rgba(19, 26, 42, .86);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+}
+.topbar h1 { font-size: 17px; margin: 0; flex: 1; }
+.topbar .sub { font-size: 12px; color: var(--muted); font-weight: 400; margin-left: 6px; }
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 9px 16px;
+  border-radius: 10px;
+  font-size: 14px;
+  transition: transform .06s ease, background .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+button:hover { background: #2d3852; }
+button:active { transform: translateY(1px); }
+button.primary {
+  background: linear-gradient(135deg, #ff6b81, #ff8a5c);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(255, 107, 129, .35);
+}
+button.primary:hover { filter: brightness(1.07); }
+
+.hidden { display: none !important; }
+
+main { max-width: 1200px; margin: 0 auto; padding: 22px 20px 60px; }
+
+.section-title { font-size: 14px; margin: 26px 0 12px; color: var(--muted); font-weight: 600; }
+.muted { color: var(--muted); font-size: 13px; }
+
+/* ============================================================
+   卡盒选择：图标网格布局
+   ============================================================ */
+.box-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  gap: 14px;
+}
+.box-tile {
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 20px 8px 16px;
+  background: linear-gradient(180deg, var(--panel), var(--panel-2));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  position: relative;
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+.box-tile:hover {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .4);
+}
+.box-icon { font-size: 34px; line-height: 1; }
+.box-name { font-size: 14px; font-weight: 600; }
+.box-count { font-size: 12px; color: var(--muted); }
+.box-hint {
+  position: absolute; top: 8px; right: 8px;
+  font-size: 9px; font-weight: 800; letter-spacing: .5px;
+  padding: 2px 6px; border-radius: 6px;
+  background: #111827; color: #fbbf24;
+}
+
+/* ============================================================
+   抽卡页
+   ============================================================ */
+.draw-header {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 16px;
+  padding: 6px 2px 18px;
+}
+.draw-header h2 { margin: 0; font-size: 22px; }
+
+.progress { flex: 1; min-width: 220px; display: flex; align-items: center; gap: 10px; }
+.progress-bar {
+  flex: 1; height: 10px; border-radius: 999px;
+  background: var(--panel-2); overflow: hidden;
+  border: 1px solid var(--border);
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #2f7bff, #e645ff);
+  border-radius: 999px;
+  transition: width .3s ease;
+}
+.progress-text { font-size: 13px; color: var(--muted); white-space: nowrap; }
+.draw-controls { display: flex; gap: 10px; }
+
+/* 卡片网格（结果 / 已拥有） */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+  margin-top: 6px;
+  align-items: start;
+}
+
+/* ============================================================
+   卡牌
+   ============================================================ */
+.card {
+  position: relative;
+  border-radius: var(--radius);
+  border: 2px solid var(--rarity-color, #8a8f98);
+  background: var(--card-bg, var(--panel));
+  box-shadow: 0 4px 14px var(--glow, rgba(0, 0, 0, .3));
+  transform-style: preserve-3d;
+}
+.card:hover { transform: translateY(-5px); }
+
+/* 稀有度底色 + 辉光 */
+.card--n   { --card-bg: linear-gradient(180deg, #33373e, #23262c); --glow: rgba(138, 143, 152, .28); }
+.card--r   { --card-bg: linear-gradient(180deg, #10351f, #0a2013); --glow: rgba(63, 191, 107, .35); }
+.card--sr  { --card-bg: linear-gradient(180deg, #0d2a52, #071830); --glow: rgba(47, 123, 255, .40); }
+.card--ssr { --card-bg: linear-gradient(180deg, #4a3209, #2a1c05); --glow: rgba(245, 166, 35, .50); }
+.card--ur  { --card-bg: linear-gradient(180deg, #54110d, #2c0806); --glow: rgba(255, 59, 48, .50); }
+
+.card-frame {
+  position: relative;
+  z-index: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 22px 10px 14px;
+  min-height: 270px;
+  text-align: center;
+}
+
+.card-art img {
+  width: 86px; height: 86px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--panel-2);
+  border: 3px solid var(--rarity-color, #8a8f98);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .4);
+}
+
+.card-name {
+  margin: 4px 0 0;
+  font-size: 15px; font-weight: 700;
+  max-width: 100%;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+.card-meta { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); }
+.card-meta .uid { letter-spacing: .3px; }
+
+.card-tag {
+  font-size: 11px;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .14);
+  padding: 3px 10px; border-radius: 999px;
+}
+
+.card-link {
+  margin-top: 6px;
+  font-size: 12px;
+  color: #cfe1ff;
+  text-decoration: none;
+  padding: 5px 12px;
+  border: 1px solid rgba(207, 225, 255, .25);
+  border-radius: 8px;
+  transition: background .15s ease, border-color .15s ease;
+}
+.card-link:hover { background: rgba(207, 225, 255, .12); border-color: rgba(207, 225, 255, .5); }
+
+/* 稀有度徽章（右上角） */
+.badge {
+  position: absolute; top: 8px; right: 8px; z-index: 6;
+  font-size: 11px; font-weight: 800; letter-spacing: .5px;
+  color: #fff;
+  padding: 3px 8px; border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .45);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .4);
+}
+
+/* ============================================================
+   SP · 镜碎全息特效（游戏王 Master Duel 风格）
+   rotateY 倾斜 + 动态 linear-gradient 反光
+   ============================================================ */
+.card--sp {
+  --rarity-color: var(--c-sp);
+  background: linear-gradient(180deg, #1a0b2e, #12061f);
+  box-shadow: 0 0 18px rgba(230, 69, 255, .55), 0 0 42px rgba(255, 0, 128, .35);
+}
+
+/* 全息彩虹底纹（动态渐变，背景位移动画） */
+.card--sp .holo {
+  position: absolute; inset: 0; z-index: 1;
+  border-radius: inherit;
+  background: linear-gradient(115deg,
+    #ff0080, #ff8c00, #ffe600, #00ff88, #00b3ff, #b300ff, #ff0080);
+  background-size: 400% 400%;
+  mix-blend-mode: overlay;
+  opacity: .6;
+  animation: sp-holo 6s linear infinite;
+  pointer-events: none;
+}
+
+/* 镜碎高光带扫过（linear-gradient 反光） */
+.card--sp .shine {
+  position: absolute; inset: 0; z-index: 2;
+  border-radius: inherit;
+  background: linear-gradient(120deg,
+    transparent 30%, rgba(255, 255, 255, .28) 42%, rgba(255, 255, 255, .85) 50%,
+    rgba(255, 255, 255, .28) 58%, transparent 70%);
+  background-size: 300% 300%;
+  mix-blend-mode: screen;
+  animation: sp-shine 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* 卡面轻微 rotateY 晃动，模拟持卡反光 */
+.card--sp .card-frame { animation: sp-tilt 7s ease-in-out infinite; }
+
+/* AKIE 隐藏卡：黑底金边 + 呼吸微光 */
+.card--akie {
+  --rarity-color: var(--c-akie);
+  background: linear-gradient(160deg, #0b0b0d, #000);
+  box-shadow: 0 0 16px rgba(251, 191, 36, .35);
+}
+.card--akie .card-frame { animation: akie-pulse 2.4s ease-in-out infinite; }
+
+/* ============================================================
+   动画
+   ============================================================ */
+
+/* 翻牌揭示（抽卡弹出） */
+@keyframes card-reveal {
+  0%   { opacity: 0; transform: perspective(900px) rotateY(90deg) scale(.55); }
+  60%  { opacity: 1; transform: perspective(900px) rotateY(-14deg) scale(1.04); }
+  100% { opacity: 1; transform: perspective(900px) rotateY(0deg) scale(1); }
+}
+.card--reveal { animation: card-reveal .55s cubic-bezier(.2, .75, .3, 1) backwards; }
+
+/* SP：全息渐变流动 */
+@keyframes sp-holo {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* SP：反光扫过 */
+@keyframes sp-shine {
+  0%        { background-position: 140% 140%; }
+  55%, 100% { background-position: -40% -40%; }
+}
+
+/* SP：rotateY 倾斜 */
+@keyframes sp-tilt {
+  0%, 100% { transform: perspective(900px) rotateY(-8deg); }
+  50%      { transform: perspective(900px) rotateY(8deg); }
+}
+
+/* AKIE：呼吸微光 */
+@keyframes akie-pulse {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.25); }
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 640px) {
+  .cards-grid { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+  .box-grid   { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .card-frame { min-height: 240px; }
+  .card-art img { width: 72px; height: 72px; }
+}

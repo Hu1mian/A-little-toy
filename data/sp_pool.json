@@ -1,0 +1,136 @@
+[
+  {
+    "uid": 10003601,
+    "name": "喵君",
+    "avatar": "https://i0.hdslb.com/bfs/face/166f7a739cbe71b0.jpg@100w_100h.webp",
+    "fans": 12701741,
+    "category": "番剧"
+  },
+  {
+    "uid": 10003602,
+    "name": "墨学姐",
+    "avatar": "https://i0.hdslb.com/bfs/face/f381986f5b5a6643.jpg@100w_100h.webp",
+    "fans": 15770432,
+    "category": "纪录片"
+  },
+  {
+    "uid": 10003603,
+    "name": "迟君研究所",
+    "avatar": "https://i0.hdslb.com/bfs/face/0bf0abf270e4a4fa.jpg@100w_100h.webp",
+    "fans": 10261557,
+    "category": "电视剧"
+  },
+  {
+    "uid": 10003604,
+    "name": "云老师",
+    "avatar": "https://i0.hdslb.com/bfs/face/4f9a616cb363994a.jpg@100w_100h.webp",
+    "fans": 15876082,
+    "category": "影视"
+  },
+  {
+    "uid": 10003605,
+    "name": "一主播",
+    "avatar": "https://i0.hdslb.com/bfs/face/8b0f3ced6e26021b.jpg@100w_100h.webp",
+    "fans": 13213630,
+    "category": "音乐"
+  },
+  {
+    "uid": 10003606,
+    "name": "夜老师",
+    "avatar": "https://i0.hdslb.com/bfs/face/3765c007109d8369.jpg@100w_100h.webp",
+    "fans": 18124462,
+    "category": "动画"
+  },
+  {
+    "uid": 10003607,
+    "name": "小同学",
+    "avatar": "https://i0.hdslb.com/bfs/face/4c7fb70d45765c24.jpg@100w_100h.webp",
+    "fans": 12834271,
+    "category": "鬼畜"
+  },
+  {
+    "uid": 10003608,
+    "name": "云博主频道",
+    "avatar": "https://i0.hdslb.com/bfs/face/10132abea1767dac.jpg@100w_100h.webp",
+    "fans": 13300588,
+    "category": "资讯"
+  },
+  {
+    "uid": 10003609,
+    "name": "风博主",
+    "avatar": "https://i0.hdslb.com/bfs/face/f13430dbf61ea422.jpg@100w_100h.webp",
+    "fans": 11868238,
+    "category": "人工智能"
+  },
+  {
+    "uid": 10003610,
+    "name": "小队长健身房",
+    "avatar": "https://i0.hdslb.com/bfs/face/d5867926f3ff46ed.jpg@100w_100h.webp",
+    "fans": 13673329,
+    "category": "汽车"
+  },
+  {
+    "uid": 10003611,
+    "name": "小学姐聊",
+    "avatar": "https://i0.hdslb.com/bfs/face/c7d33da50c6245a8.jpg@100w_100h.webp",
+    "fans": 16513752,
+    "category": "家装房产"
+  },
+  {
+    "uid": 10003612,
+    "name": "迟哥观察",
+    "avatar": "https://i0.hdslb.com/bfs/face/b0587d28e48519f6.jpg@100w_100h.webp",
+    "fans": 15931076,
+    "category": "健身"
+  },
+  {
+    "uid": 10003613,
+    "name": "老学长谈",
+    "avatar": "https://i0.hdslb.com/bfs/face/f3907437e4ea67b6.jpg@100w_100h.webp",
+    "fans": 11983542,
+    "category": "手工"
+  },
+  {
+    "uid": 10003614,
+    "name": "迟桑",
+    "avatar": "https://i0.hdslb.com/bfs/face/d705f79062d8d69a.jpg@100w_100h.webp",
+    "fans": 17592154,
+    "category": "小剧场"
+  },
+  {
+    "uid": 10003615,
+    "name": "闲叔频道",
+    "avatar": "https://i0.hdslb.com/bfs/face/bff0d3178bd28bda.jpg@100w_100h.webp",
+    "fans": 12863593,
+    "category": "三农"
+  },
+  {
+    "uid": 10003616,
+    "name": "海老师记",
+    "avatar": "https://i0.hdslb.com/bfs/face/c8eb6e2923cb0ef9.jpg@100w_100h.webp",
+    "fans": 17527759,
+    "category": "亲子"
+  },
+  {
+    "uid": 10003617,
+    "name": "喵哥",
+    "avatar": "https://i0.hdslb.com/bfs/face/68e6173941cf5c93.jpg@100w_100h.webp",
+    "fans": 10515999,
+    "category": "情感"
+  },
+  {
+    "uid": 10003618,
+    "name": "闲学长指南",
+    "avatar": "https://i0.hdslb.com/bfs/face/33db3e6a99678866.jpg@100w_100h.webp",
+    "fans": 16556832,
+    "category": "生活兴趣"
+  },
+  {
+    "uid": "AKIE_1000001",
+    "name": "Akie秋绘",
+    "avatar": "https://i0.hdslb.com/bfs/face/8aa211cba43eb8be.jpg@100w_100h.webp",
+    "fans": 1234567,
+    "category": "音乐",
+    "rarity": "AKIE"
+  }
+]

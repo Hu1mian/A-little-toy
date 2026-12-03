@@ -1,0 +1,202 @@
+/* ============================================================
+   第四阶段：彩蛋 / 欢迎弹窗 / 稀有度全屏特效 / 响应式增强
+   叠加在 style.css、codex.css 之后（靠加载顺序覆盖同名规则）
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   AKIE：彩虹边框 + 动态发光（最高荣誉定制设计）
+   ------------------------------------------------------------ */
+.card--akie {
+  --rarity-color: #fbbf24;
+  border: 2px solid transparent;
+  /* 双层背景：padding-box 深色卡面 + border-box 彩虹边框 */
+  background:
+    linear-gradient(160deg, #0b0b0d, #000) padding-box,
+    linear-gradient(120deg, #ff0080, #ffcc00, #00ff88, #00b3ff, #b300ff, #ff0080) border-box;
+  background-size: auto, 300% 300%;
+  background-position: 0 0, 0% 50%;
+  animation: akie-hue 5s linear infinite;
+  box-shadow: 0 0 20px rgba(255, 0, 128, .45), 0 0 44px rgba(179, 0, 255, .35);
+}
+/* AKIE 的 holo 稍收，避免糊住文字 */
+.card--akie .holo { opacity: .4; }
+
+@keyframes akie-hue {
+  0%   { background-position: 0 0, 0% 50%;   box-shadow: 0 0 20px rgba(255, 0, 128, .45), 0 0 44px rgba(179, 0, 255, .35); }
+  50%  { background-position: 0 0, 100% 50%; box-shadow: 0 0 24px rgba(0, 179, 255, .55), 0 0 52px rgba(0, 255, 136, .30); }
+  100% { background-position: 0 0, 0% 50%;   box-shadow: 0 0 20px rgba(255, 0, 128, .45), 0 0 44px rgba(179, 0, 255, .35); }
+}
+
+/* ------------------------------------------------------------
+   头像加载失败兜底：渐变圆 + 首字
+   ------------------------------------------------------------ */
+.card-art { position: relative; }
+.card-art--fallback::after {
+  content: attr(data-initial);
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 36px;
+  font-weight: 800;
+  color: #fff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6b5bff, #2f7bff);
+  border: 3px solid var(--rarity-color, #8a8f98);
+}
+
+/* ------------------------------------------------------------
+   稀有度全屏特效
+   ------------------------------------------------------------ */
+.fx {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  pointer-events: none; /* 不阻挡任何点击 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.fx.hidden { display: none; }
+
+.fx-flash {
+  position: absolute;
+  inset: 0;
+  animation: fx-flash .6s ease-out forwards;
+}
+.fx-label {
+  position: relative;
+  font-size: 76px;
+  font-weight: 900;
+  letter-spacing: 6px;
+  animation: fx-pop .75s cubic-bezier(.2, 1.5, .4, 1) forwards;
+  text-shadow: 0 0 30px currentColor, 0 0 60px currentColor;
+}
+
+.fx--ssr .fx-flash { background: radial-gradient(circle, rgba(245, 166, 35, .55), transparent 62%); }
+.fx--ssr .fx-label { color: #f5a623; }
+
+.fx--ur .fx-flash { background: radial-gradient(circle, rgba(255, 59, 48, .60), transparent 62%); }
+.fx--ur .fx-label { color: #ff6a5e; }
+
+.fx--sp .fx-flash { background: radial-gradient(circle, rgba(230, 69, 255, .65), transparent 62%); }
+.fx--sp .fx-label { color: #e86bff; }
+
+.fx--akie .fx-flash {
+  background: linear-gradient(135deg, rgba(255, 0, 128, .5), rgba(0, 179, 255, .5) 50%, rgba(255, 204, 0, .5));
+}
+.fx--akie .fx-label {
+  color: #ffd54a;
+  animation: fx-pop .9s cubic-bezier(.2, 1.5, .4, 1) forwards,
+             fx-hue 1.2s linear infinite;
+}
+
+@keyframes fx-flash {
+  0%   { opacity: 0; transform: scale(.8); }
+  30%  { opacity: 1; }
+  100% { opacity: 0; transform: scale(1.45); }
+}
+@keyframes fx-pop {
+  0%   { opacity: 0; transform: scale(.3) rotate(-8deg); }
+  60%  { opacity: 1; transform: scale(1.15) rotate(3deg); }
+  100% { opacity: 0; transform: scale(1.6) rotate(0); }
+}
+@keyframes fx-hue {
+  0%   { filter: hue-rotate(0deg); }
+  100% { filter: hue-rotate(360deg); }
+}
+
+/* ------------------------------------------------------------
+   首次访问欢迎弹窗
+   ------------------------------------------------------------ */
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(4, 8, 16, .66);
+  backdrop-filter: blur(4px);
+  animation: modal-fade .25s ease;
+}
+.modal.hidden { display: none; }
+
+.modal-card {
+  width: min(420px, 92vw);
+  padding: 28px 24px 24px;
+  text-align: center;
+  background: linear-gradient(180deg, #1d2739, #141b2a);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+  animation: modal-in .35s cubic-bezier(.2, 1.2, .4, 1);
+}
+.modal-badge { font-size: 42px; line-height: 1; }
+.modal-card h2 {
+  margin: 12px 0 10px;
+  font-size: 18px;
+  background: linear-gradient(90deg, #ffd54a, #ff8a5c, #e645ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.modal-card p {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.modal-card p b { color: #ffd54a; }
+.modal-sub { font-size: 12px !important; opacity: .85; }
+.modal-card button { margin-top: 16px; width: 100%; }
+
+@keyframes modal-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes modal-in {
+  from { opacity: 0; transform: translateY(18px) scale(.95); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ------------------------------------------------------------
+   响应式增强（PC / 手机自适应网格列数）
+   ------------------------------------------------------------ */
+@media (max-width: 900px) {
+  .topbar { flex-wrap: wrap; gap: 8px; }
+  .topbar h1 { flex: 1 1 100%; order: -1; font-size: 16px; }
+}
+
+@media (max-width: 640px) {
+  main { padding: 14px 12px 48px; }
+
+  .cards-grid { grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+  .box-grid { grid-template-columns: repeat(auto-fill, minmax(82px, 1fr)); gap: 8px; }
+
+  .box-tile { padding: 14px 6px 10px; gap: 6px; }
+  .box-icon { font-size: 26px; }
+  .box-name { font-size: 12px; }
+  .box-count { font-size: 11px; }
+
+  .card-frame { min-height: 210px; padding: 18px 8px 10px; }
+  .card-art img { width: 64px; height: 64px; }
+  .card-art--fallback::after { font-size: 28px; }
+  .card-name { font-size: 13px; }
+  .card-meta { font-size: 11px; }
+  .card-link { font-size: 11px; padding: 4px 8px; }
+  .card-del { font-size: 11px; padding: 6px 0; }
+
+  .draw-header h2 { font-size: 18px; }
+  .progress { min-width: 150px; }
+  .codex-filters { gap: 8px; }
+
+  .fx-label { font-size: 46px; letter-spacing: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card--akie,
+  .card--sp .holo,
+  .card--sp .shine,
+  .card--sp .card-frame,
+  .card--akie .card-frame { animation: none !important; }
+}

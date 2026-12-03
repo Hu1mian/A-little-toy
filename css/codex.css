@@ -1,0 +1,69 @@
+/* ============================================================
+   第三阶段：图鉴 / 删除按钮 / 新卡盒
+   （叠加在 style.css 之上）
+   ============================================================ */
+
+/* ---------- 图鉴头部 + 过滤栏 ---------- */
+.codex-header {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 6px 2px 14px;
+}
+.codex-header h2 { margin: 0; font-size: 22px; }
+.codex-count { color: var(--muted); font-size: 13px; }
+
+.codex-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  padding: 0 2px 18px;
+}
+.codex-filters label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.codex-filters select {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 7px 10px;
+  font-size: 13px;
+}
+
+/* 空状态：占满整行 */
+.codex-empty { grid-column: 1 / -1; }
+
+/* ---------- 删除按钮（图鉴卡牌内） ---------- */
+.card-del {
+  margin-top: 8px;
+  width: 100%;
+  font-family: inherit;
+  font-size: 12px;
+  padding: 7px 0;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 90, 90, .35);
+  background: rgba(255, 60, 60, .12);
+  color: #ff9a9a;
+  cursor: pointer;
+  transition: background .15s ease, border-color .15s ease;
+}
+.card-del:hover { background: rgba(255, 60, 60, .26); border-color: rgba(255, 90, 90, .6); }
+
+/* ---------- 「开启新卡盒」按钮 ---------- */
+#btn-new-box {
+  background: linear-gradient(135deg, #2f7bff, #6b5bff);
+  border-color: transparent;
+  color: #fff;
+  animation: newbox-pulse 1.6s ease-in-out infinite;
+}
+#btn-new-box:hover { filter: brightness(1.08); }
+@keyframes newbox-pulse {
+  0%, 100% { box-shadow: 0 0 0 rgba(107, 91, 255, 0); }
+  50%      { box-shadow: 0 0 18px rgba(107, 91, 255, .65); }
+}

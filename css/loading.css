@@ -1,0 +1,52 @@
+/* ============================================================
+   数据加载动画 + 错误弹窗补充样式
+   ============================================================ */
+
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(6, 10, 18, .92);
+  backdrop-filter: blur(6px);
+}
+.loading.hidden { display: none; }
+
+.loading-box { text-align: center; }
+
+.spinner {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 16px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, .15);
+  border-top-color: #ff6b81;
+  animation: spinner-rotate .9s linear infinite;
+}
+@keyframes spinner-rotate {
+  to { transform: rotate(360deg); }
+}
+
+.loading-text {
+  color: var(--muted, #8b98b0);
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin: 0;
+}
+
+/* 错误弹窗正文 */
+#error-body {
+  text-align: left;
+  max-height: 42vh;
+  overflow: auto;
+  margin: 6px 0 2px;
+}
+#error-body p {
+  margin: 5px 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted, #8b98b0);
+  word-break: break-all;
+}
