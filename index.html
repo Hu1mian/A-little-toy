@@ -12,78 +12,56 @@
 </head>
 <body>
   <header class="topbar">
-    <button id="btn-back" class="hidden">← 返回</button>
-    <h1>🎴 B站UP主集换式抽卡 <span class="sub">静态部署版 · 本地 JSON 数据库</span></h1>
+    <h1>🎴 B站UP主集换式抽卡</h1>
     <button id="btn-codex">📖 图鉴</button>
     <button id="btn-reset">重置</button>
   </header>
 
   <main>
-    <!-- 视图 1：卡盒选择（图标网格布局） -->
-    <section id="view-boxes" class="view">
-      <div class="box-grid" id="box-grid"></div>
-    </section>
-
-    <!-- 视图 2：抽卡页 -->
-    <section id="view-draw" class="view hidden">
-      <div class="draw-header">
-        <h2 id="draw-category"></h2>
+    <!-- 卡池横幅 + 抽卡按钮 -->
+    <section class="pool-banner">
+      <div class="pool-stats">
+        <div class="stat-row">已收集 <b id="drawn-count">0</b> / <b id="total-count">0</b> 位 UP主</div>
         <div class="progress">
           <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
-          <span class="progress-text" id="progress-text"></span>
-        </div>
-        <div class="draw-controls">
-          <button id="btn-draw-1" class="primary">抽 1 次</button>
-          <button id="btn-draw-10">抽 10 次</button>
-          <button id="btn-new-box" class="hidden">开启新卡盒</button>
         </div>
       </div>
-
-      <h3 class="section-title">本次抽卡结果</h3>
-      <div class="cards-grid" id="draw-result"></div>
-
-      <h3 class="section-title">本卡盒已拥有（<span id="owned-count">0</span>）</h3>
-      <div class="cards-grid" id="owned-cards"></div>
+      <div class="draw-controls">
+        <button id="btn-draw-1" class="primary">抽 1 次</button>
+        <button id="btn-draw-10">抽 10 次</button>
+      </div>
     </section>
 
-    <!-- 视图 3：图鉴 -->
-    <section id="view-codex" class="view hidden">
-      <div class="codex-header">
-        <h2>📖 我的图鉴</h2>
-        <span class="codex-count" id="codex-count">共 0 张</span>
-      </div>
+    <h3 class="section-title">本次抽卡结果</h3>
+    <div class="cards-grid" id="draw-result"></div>
 
-      <div class="codex-filters">
-        <label>稀有度
-          <select id="filter-rarity">
-            <option value="all">全部</option>
-            <option value="SP">SP</option>
-            <option value="AKIE">AKIE</option>
-            <option value="UR">UR</option>
-            <option value="SSR">SSR</option>
-            <option value="SR">SR</option>
-            <option value="R">R</option>
-            <option value="N">N</option>
-          </select>
-        </label>
-        <label>分区
-          <select id="filter-category"><option value="all">全部</option></select>
-        </label>
-        <label>排序
-          <select id="sort-mode">
-            <option value="rarity">稀有度（SP→N）</option>
-            <option value="fans">粉丝数（高→低）</option>
-            <option value="name">名称</option>
-          </select>
-        </label>
-      </div>
-
-      <div class="cards-grid" id="codex-grid"></div>
-    </section>
+    <h3 class="section-title" id="codex">我的图鉴（<span id="codex-count">0</span>）</h3>
+    <div class="codex-filters">
+      <label>稀有度
+        <select id="filter-rarity">
+          <option value="all">全部</option>
+          <option value="SP">SP</option>
+          <option value="AKIE">AKIE</option>
+          <option value="UR">UR</option>
+          <option value="SSR">SSR</option>
+          <option value="SR">SR</option>
+          <option value="R">R</option>
+          <option value="N">N</option>
+        </select>
+      </label>
+      <label>分区
+        <select id="filter-category"><option value="all">全部</option></select>
+      </label>
+      <label>排序
+        <select id="sort-mode">
+          <option value="rarity">稀有度（SP→N）</option>
+          <option value="fans">粉丝数（高→低）</option>
+          <option value="name">名称</option>
+        </select>
+      </label>
+    </div>
+    <div class="cards-grid" id="codex-grid"></div>
   </main>
-
-  <!-- 稀有度全屏特效层（pointer-events:none，不挡操作） -->
-  <div id="fx" class="fx hidden" aria-hidden="true"></div>
 
   <!-- 数据加载动画 -->
   <div id="loading" class="loading">
@@ -93,13 +71,13 @@
     </div>
   </div>
 
-  <!-- 欢迎弹窗（首次访问） -->
+  <!-- 欢迎弹窗 -->
   <div id="welcome" class="modal hidden">
     <div class="modal-card">
       <div class="modal-badge">🎉</div>
       <h2>欢迎来到 B站UP主集换式抽卡</h2>
-      <p>卡盒已根据您的浏览器生成，<br />各分区独立保底（<b>5 SSR + 1 UR</b>）。</p>
-      <p class="modal-sub">数据读取自本地 /data/ JSON 数据库，SP 与 Akie秋绘 为超稀有彩蛋。</p>
+      <p>卡池已加载 <b>真实 B站 UP主</b>，点击下方按钮开包抽卡。</p>
+      <p class="modal-sub">UR / SP / Akie秋绘 为稀有彩蛋，祝你欧气爆棚！</p>
       <button id="btn-welcome-ok" class="primary">开始抽卡</button>
     </div>
   </div>
@@ -113,6 +91,9 @@
       <button id="btn-error-ok" class="primary">知道了</button>
     </div>
   </div>
+
+  <!-- 稀有度全屏特效层 -->
+  <div id="fx" class="fx hidden" aria-hidden="true"></div>
 
   <!-- 卡包拆包层（点击撕开） -->
   <div id="pack-overlay" class="pack-overlay hidden">

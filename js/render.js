@@ -1,7 +1,7 @@
 import { getRarityMeta } from './config/rarity.js';
 import { formatFans } from './utils/format.js';
 
-/** HTML 转义，防止字段内容注入 */
+/** HTML 转义 */
 function esc(s) {
   return String(s ?? '').replace(/[&<>"']/g, (c) => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -21,12 +21,8 @@ export function cardClass(rarity) {
 
 /**
  * 把卡牌数据渲染成竖版卡牌 DOM。
- * @param {Object} card 卡牌对象 {uid,name,avatar,fans,category,rarity}
- * @param {Object} [opts]
- * @param {boolean} [opts.flip]      是否加翻牌揭示动画
- * @param {number}  [opts.delay]     延迟(ms)，用于十连错峰
- * @param {boolean} [opts.deletable] 是否显示「删除」按钮（图鉴）
- * @param {Function}[opts.onDelete]  删除回调（点击后触发，参数为该 card）
+ * @param {Object} card {uid,name,avatar,fans,category,rarity}
+ * @param {Object} [opts] { flip, delay, deletable, onDelete }
  */
 export function buildCardNode(card, {
   flip = false, delay = 0, deletable = false, onDelete = null,
@@ -39,7 +35,6 @@ export function buildCardNode(card, {
   el.style.setProperty('--rarity-color', meta.color);
   if (delay) el.style.animationDelay = `${delay}ms`;
 
-  // SP / AKIE 都是「全息」卡，叠加 holo（彩虹底纹）+ shine（反光扫过）
   const holo = (card.rarity === 'SP' || card.rarity === 'AKIE')
     ? '<div class="holo" aria-hidden="true"></div><div class="shine" aria-hidden="true"></div>'
     : '';
@@ -63,7 +58,7 @@ export function buildCardNode(card, {
     <span class="badge" style="background:${badgeColor};${card.rarity === 'AKIE' ? 'color:#111827;' : ''}">${esc(card.rarity)}</span>
   `;
 
-  // 头像加载失败兜底：伪 B站 头像 URL 会 404，改用「渐变圆 + 首字」，避免破图
+  // 头像 404 兜底：渐变圆 + 首字
   const img = el.querySelector('.card-art img');
   if (img) {
     img.addEventListener('error', () => {
@@ -76,7 +71,6 @@ export function buildCardNode(card, {
     }, { once: true });
   }
 
-  // 图鉴删除按钮
   if (deletable && typeof onDelete === 'function') {
     const btn = el.querySelector('.card-del');
     if (btn) {
@@ -88,23 +82,5 @@ export function buildCardNode(card, {
     }
   }
 
-  return el;
-}
-
-/**
- * 把分区渲染成卡盒选择网格中的一个图标块。
- * @param {{id:string,name:string,icon:string}} category 分区对象
- * @param {Object} info { remaining, total }
- */
-export function buildBoxTile(category, { remaining = 0, total = 0 } = {}) {
-  const el = document.createElement('button');
-  el.type = 'button';
-  el.className = 'box-tile';
-  el.dataset.categoryId = category.id;
-  el.innerHTML = `
-    <span class="box-icon">${esc(category.icon || '🎴')}</span>
-    <span class="box-name">${esc(category.name)}</span>
-    <span class="box-count">${remaining}/${total}</span>
-  `;
   return el;
 }

@@ -1,13 +1,13 @@
 {
   "name": "bili-up-gacha",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
-  "description": "B站UP主集换式抽卡网页游戏 —— 静态部署版（GitHub Pages）+ 本地 JSON 数据库",
+  "description": "B站UP主集换式抽卡网页游戏 —— 单一真实卡池 + 卡包拆包动画（GitHub Pages 静态部署）",
   "scripts": {
     "dev": "node scripts/serve.mjs",
     "serve": "node scripts/serve.mjs",
-    "test": "node tests/core.test.mjs && node tests/phase3.test.mjs && node tests/phase4.test.mjs && node tests/data.test.mjs",
+    "test": "node tests/core.test.mjs && node tests/data.test.mjs",
     "gen-sample": "node scripts/gen-sample-data.mjs",
     "fetch-data": "node fetch_data.js"
   }

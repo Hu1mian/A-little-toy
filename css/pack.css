@@ -1,6 +1,36 @@
 /* ============================================================
-   卡包拆包动画 + UR/SP/AKIE 慢动作特写
+   卡包拆包动画 + UR/SP/AKIE 慢动作特写 + 卡池横幅
    ============================================================ */
+
+/* ---------- 卡池横幅（单一卡池） ---------- */
+.pool-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(120% 150% at 0% 0%, rgba(115, 92, 255, .22), transparent 50%),
+    linear-gradient(180deg, var(--panel), var(--panel-2));
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .35);
+}
+.pool-stats { flex: 1; min-width: 220px; }
+.pool-stats .stat-row { font-size: 15px; color: var(--muted); margin-bottom: 10px; }
+.pool-stats .stat-row b {
+  font-size: 22px;
+  color: #fff;
+  background: linear-gradient(90deg, #8b7bff, #e645ff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.pool-banner .progress { flex: none; width: 100%; margin-top: 4px; }
+.draw-controls { display: flex; gap: 10px; }
+.draw-controls button { min-width: 108px; padding: 13px 20px; font-size: 16px; }
+.draw-controls button:disabled { opacity: .45; cursor: not-allowed; }
 
 /* ---------- 卡包层 ---------- */
 .pack-overlay {
